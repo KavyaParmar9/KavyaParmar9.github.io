@@ -16,33 +16,17 @@ npm run build      # production build in dist/
 ```
 
 ## Branches
-- **`main`** = the live site. Every push to `main` deploys to https://kavyaparmar9.github.io
-- **`dev`** = work in progress. Pushes run a build check only; nothing goes live.
+- **`main`** = source code (the version you publish from).
+- **`dev`** = work in progress. Pushes run a build check on GitHub.
+- **`gh-pages`** = the built website. Created and updated automatically by `npm run deploy` — never edit it by hand. GitHub Pages serves this branch.
 
-Workflow:
+## Publish the site
 ```bash
-git switch dev            # do your work here
-git add . && git commit -m "Describe the change"
-git push                  # build check runs on GitHub
-# happy with it? publish:
-git switch main && git merge dev && git push && git switch dev
+git switch main
+git merge dev            # bring in finished work
+git push                 # save source code on GitHub
+npm run deploy           # build + push dist/ to the gh-pages branch -> site updates in ~1 min
+git switch dev
 ```
-(Or open a Pull Request dev → main on GitHub; the build check runs on it before you merge.)
 
-## Deploy (GitHub Pages, free)
-1. On GitHub create a **public** repo named exactly `KavyaParmar9.github.io`.
-2. Push this folder:
-   ```bash
-   git init && git add . && git commit -m "Portfolio"
-   git branch -M main
-   git remote add origin https://github.com/KavyaParmar9/KavyaParmar9.github.io.git
-   git push -u origin main
-   ```
-3. Repo → **Settings → Pages → Source: GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` builds and publishes on every push.
-   Site: **https://kavyaparmar9.github.io**
-
-Using a different repo name (e.g. `portfolio`)? Set `base: '/portfolio/'` in `vite.config.ts`
-and change the absolute paths in `src/data.ts` (e.g. `/kavya.jpg`) — or just use the repo name above.
-
-Alternative: import the repo on vercel.com — it auto-detects Vite, no config needed.
+One-time GitHub setting: **Settings → Pages → Source: Deploy from a branch → Branch: `gh-pages` / `(root)`**.
