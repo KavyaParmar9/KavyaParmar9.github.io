@@ -15,6 +15,20 @@ npm run dev        # http://localhost:5173
 npm run build      # production build in dist/
 ```
 
+## Branches
+- **`main`** = the live site. Every push to `main` deploys to https://kavyaparmar9.github.io
+- **`dev`** = work in progress. Pushes run a build check only; nothing goes live.
+
+Workflow:
+```bash
+git switch dev            # do your work here
+git add . && git commit -m "Describe the change"
+git push                  # build check runs on GitHub
+# happy with it? publish:
+git switch main && git merge dev && git push && git switch dev
+```
+(Or open a Pull Request dev → main on GitHub; the build check runs on it before you merge.)
+
 ## Deploy (GitHub Pages, free)
 1. On GitHub create a **public** repo named exactly `KavyaParmar9.github.io`.
 2. Push this folder:
