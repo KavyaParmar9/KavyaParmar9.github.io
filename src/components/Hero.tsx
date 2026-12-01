@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { highlights, profile } from '../data'
 import { ArrowRight, Download, GitHub, LinkedIn, Mail, Pin } from './icons'
+import Tilt from './Tilt'
 import { btnPrimary, btnSecondary } from './ui'
 
 export default function Hero() {
@@ -77,13 +78,16 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="relative mx-auto w-64 sm:w-80 md:mr-0 md:w-[22rem]"
         >
-          <div className="absolute -inset-3 rotate-3 rounded-[1.75rem] bg-brand-700 dark:bg-brand-400" />
-          <div className="absolute -inset-3 -rotate-2 rounded-[1.75rem] border-2 border-brand-300 dark:border-brand-400/70" />
-          <img
-            src={profile.photo}
-            alt={`Portrait of ${profile.name}`}
-            className="relative aspect-[4/5] w-full rounded-[1.6rem] object-cover shadow-2xl"
-          />
+          <Tilt max={12} depth glare={false} className="rounded-[1.6rem]">
+            <div className="absolute -inset-3 rounded-[1.75rem] bg-brand-700 dark:bg-brand-400" style={{ transform: 'translateZ(-40px) rotate(3deg)' }} />
+            <div className="absolute -inset-3 rounded-[1.75rem] border-2 border-brand-300 dark:border-brand-400/70" style={{ transform: 'translateZ(-15px) rotate(-2deg)' }} />
+            <img
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              className="relative aspect-[4/5] w-full rounded-[1.6rem] object-cover shadow-2xl"
+              style={{ transform: 'translateZ(30px)' }}
+            />
+          </Tilt>
         </motion.div>
       </div>
     </section>

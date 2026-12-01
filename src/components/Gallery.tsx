@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { gallery } from '../data'
 import { ArrowLeft, ArrowRight, Close } from './icons'
+import Tilt from './Tilt'
 import { Reveal, Section } from './ui'
 
 export default function Gallery() {
@@ -35,6 +36,7 @@ export default function Gallery() {
       <div className="columns-2 gap-3 sm:gap-4 lg:columns-3">
         {gallery.map((g, i) => (
           <Reveal key={g.src} delay={(i % 3) * 0.06} className="mb-3 break-inside-avoid sm:mb-4">
+            <Tilt max={6} className="rounded-2xl">
             <button
               onClick={() => setIdx(i)}
               className="group relative block w-full overflow-hidden rounded-2xl focus-visible:outline-3 focus-visible:outline-brand-500"
@@ -52,6 +54,7 @@ export default function Gallery() {
                 <span className="block text-xs text-white/70">Photographed by Kavya · click to expand</span>
               </span>
             </button>
+            </Tilt>
           </Reveal>
         ))}
       </div>

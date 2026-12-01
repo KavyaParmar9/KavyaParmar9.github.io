@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { projects, type Category, type Project } from '../data'
 import { CoverIcons, External, GitHub } from './icons'
+import Tilt from './Tilt'
 import { btnPrimary, btnSecondary, Section, Tag } from './ui'
 
 const FILTERS: ('All' | Category)[] = ['All', 'Cloud & Backend', 'AI', 'Quant Finance', 'Frontend', 'Mobile']
@@ -54,8 +55,9 @@ export default function Projects() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.35 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-700/10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-600"
+              className="h-full"
             >
+              <Tilt max={5} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-[border-color,box-shadow,translate] hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-700/10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-600">
               <a href={p.demo ?? p.github} target="_blank" rel="noreferrer" className="block aspect-[16/9] overflow-hidden" aria-label={`Open ${p.title}`}>
                 <Cover p={p} />
               </a>
@@ -91,6 +93,7 @@ export default function Projects() {
                   )}
                 </div>
               </div>
+              </Tilt>
             </motion.article>
           ))}
         </AnimatePresence>

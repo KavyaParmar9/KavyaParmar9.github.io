@@ -1,5 +1,6 @@
 import { about, codingProfiles, education, experience, leadership, profile, skills } from '../data'
 import { GitHub, LinkedIn, Mail } from './icons'
+import Tilt from './Tilt'
 import { Reveal, Section, Tag } from './ui'
 
 export function About() {
@@ -103,18 +104,20 @@ export function Achievements() {
     <Section id="achievements" eyebrow="Practice & participation" title="Achievements">
       <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
         {codingProfiles.map((c, i) => (
-          <Reveal key={c.site} delay={i * 0.06}>
+          <Reveal key={c.site} delay={i * 0.06} className="h-full">
+            <Tilt max={10} className="h-full rounded-2xl">
             <a
               href={c.url}
               target="_blank"
               rel="noreferrer"
               title={`Open my ${c.site === 'Problems' ? 'LeetCode' : c.site} profile`}
-              className="relative block h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg sm:p-7 dark:border-slate-800 dark:bg-slate-900"
+              className="relative block h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition hover:shadow-lg sm:p-7 dark:border-slate-800 dark:bg-slate-900"
             >
               <span className="absolute inset-x-0 top-0 h-1" style={{ background: c.color }} />
               <p className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">{c.stat}</p>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{c.note}</p>
             </a>
+            </Tilt>
           </Reveal>
         ))}
       </div>
