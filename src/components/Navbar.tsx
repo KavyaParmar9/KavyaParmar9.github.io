@@ -46,7 +46,7 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all ${
         scrolled || open
-          ? 'border-b border-slate-200/70 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85'
+          ? 'border-b border-slate-200/70 bg-page/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85'
           : 'bg-transparent'
       }`}
     >

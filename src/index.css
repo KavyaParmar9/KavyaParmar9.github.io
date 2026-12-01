@@ -2,22 +2,106 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/*
+  Two palettes, swapped by the .dark class:
+  light  = ivory paper + oxblood (deep burgundy)
+  dark   = onyx black + champagne gold
+  Components keep using brand-* and slate-* utilities; the values change per mode.
+*/
+@theme inline {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, sans-serif;
-  --color-brand-50: #eef3fb;
-  --color-brand-100: #d8e3f5;
-  --color-brand-200: #b3c8ec;
-  --color-brand-300: #84a5de;
-  --color-brand-400: #5b85cf;
-  --color-brand-500: #3a68bd;
-  --color-brand-600: #2a55a3;
-  --color-brand-700: #1f4a8e;
-  --color-brand-800: #1b3c72;
-  --color-brand-900: #17315b;
+  --font-display: 'Fraunces', 'Georgia', ui-serif, serif;
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-slate-50: var(--ink-50);
+  --color-slate-100: var(--ink-100);
+  --color-slate-200: var(--ink-200);
+  --color-slate-300: var(--ink-300);
+  --color-slate-400: var(--ink-400);
+  --color-slate-500: var(--ink-500);
+  --color-slate-600: var(--ink-600);
+  --color-slate-700: var(--ink-700);
+  --color-slate-800: var(--ink-800);
+  --color-slate-900: var(--ink-900);
+  --color-slate-950: var(--ink-950);
+
+  --color-page: var(--page);
+}
+
+:root {
+  /* oxblood */
+  --brand-50: #fbf3f4;
+  --brand-100: #f5e1e4;
+  --brand-200: #ebc3ca;
+  --brand-300: #da95a2;
+  --brand-400: #c4637a;
+  --brand-500: #a83e58;
+  --brand-600: #8f2b45;
+  --brand-700: #7a1f3a;
+  --brand-800: #631a30;
+  --brand-900: #4a1424;
+  --brand-950: #2e0b15;
+  /* warm ivory → espresso neutrals */
+  --ink-50: #f6f1e8;
+  --ink-100: #efe8dc;
+  --ink-200: #e3dacb;
+  --ink-300: #cdc2ae;
+  --ink-400: #a69a85;
+  --ink-500: #7b705f;
+  --ink-600: #5a5144;
+  --ink-700: #423a30;
+  --ink-800: #2c2620;
+  --ink-900: #1c1814;
+  --ink-950: #110e0b;
+  --page: #fcf9f3;
+}
+
+.dark {
+  /* champagne gold */
+  --brand-50: #fbf7ee;
+  --brand-100: #f5ead2;
+  --brand-200: #ecd8ab;
+  --brand-300: #e0c07f;
+  --brand-400: #d4a85a;
+  --brand-500: #bb8c3e;
+  --brand-600: #986d2e;
+  --brand-700: #785426;
+  --brand-800: #5a3f1f;
+  --brand-900: #3e2c17;
+  --brand-950: #23190d;
+  /* onyx neutrals */
+  --ink-50: #f8f8f9;
+  --ink-100: #efeff1;
+  --ink-200: #e1e1e5;
+  --ink-300: #c8c8ce;
+  --ink-400: #a2a2ab;
+  --ink-500: #73737c;
+  --ink-600: #4e4e56;
+  --ink-700: #35353b;
+  --ink-800: #232327;
+  --ink-900: #151518;
+  --ink-950: #0a0a0c;
+  --page: #0a0a0c;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { @apply bg-white text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300; }
+body { @apply bg-page text-slate-700 antialiased dark:text-slate-300; }
 ::selection { @apply bg-brand-200 text-brand-900; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* faint dot grid in the current brand colour */
+.dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--brand-700) var(--dot, 9%), transparent) 1px, transparent 0);
+  background-size: 28px 28px;
+}

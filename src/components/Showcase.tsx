@@ -43,7 +43,7 @@ export default function Showcase() {
           {/* the floor the windows sit on */}
           <div
             aria-hidden
-            className="absolute -inset-[12%] rounded-[2.5rem] bg-[radial-gradient(circle_at_1px_1px,rgb(31_74_142/0.22)_1.2px,transparent_0)] [background-size:22px_22px] dark:bg-[radial-gradient(circle_at_1px_1px,rgb(148_163_184/0.18)_1.2px,transparent_0)]"
+            className="dot-grid absolute -inset-[12%] rounded-[2.5rem] [background-size:22px_22px] [--dot:30%] dark:[--dot:55%]"
             style={{ maskImage: 'radial-gradient(closest-side, black 55%, transparent)', WebkitMaskImage: 'radial-gradient(closest-side, black 55%, transparent)' }}
           />
 
@@ -67,7 +67,7 @@ export default function Showcase() {
                   whileFocus={reduce ? undefined : { z: 70 }}
                   transition={{ type: 'spring', stiffness: 220, damping: 20 }}
                   style={{ transformStyle: 'preserve-3d' }}
-                  className="group block rounded-xl bg-white shadow-[0_40px_60px_-20px_rgb(15_23_42/0.45)] ring-1 ring-slate-200 outline-none focus-visible:ring-4 focus-visible:ring-brand-500 dark:bg-slate-800 dark:shadow-[0_40px_60px_-20px_rgb(0_0_0/0.8)] dark:ring-slate-700"
+                  className="group block rounded-xl bg-white shadow-[0_40px_60px_-20px_rgb(46_11_21/0.4)] ring-1 ring-slate-200 outline-none focus-visible:ring-4 focus-visible:ring-brand-500 dark:bg-slate-800 dark:shadow-[0_40px_60px_-20px_rgb(0_0_0/0.8)] dark:ring-slate-700"
                 >
                   <span className="flex items-center gap-1.5 border-b border-slate-200 px-3 py-2 dark:border-slate-700">
                     <span className="h-2 w-2 rounded-full bg-rose-400" />

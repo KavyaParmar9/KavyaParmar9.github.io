@@ -1,7 +1,10 @@
+import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { highlights, profile } from '../data'
 import { ArrowRight, Download, GitHub, LinkedIn, Mail, Pin } from './icons'
 import Tilt from './Tilt'
+
+const HeroScene = lazy(() => import('./HeroScene'))
 import { btnPrimary, btnSecondary } from './ui'
 
 export default function Hero() {
@@ -9,7 +12,10 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-48 right-0 h-[34rem] w-[52rem] rounded-full bg-brand-100/60 blur-3xl dark:bg-brand-900/25" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(31_74_142/0.07)_1px,transparent_0)] [background-size:28px_28px] dark:bg-[radial-gradient(circle_at_1px_1px,rgb(148_163_184/0.06)_1px,transparent_0)]" />
+        <div className="dot-grid absolute inset-0" />
+        <Suspense fallback={null}>
+          <HeroScene className="absolute top-6 left-1/2 h-[24rem] w-[24rem] -translate-x-1/2 opacity-25 sm:h-[34rem] sm:w-[34rem] md:top-0 md:left-[48%] md:opacity-70 dark:opacity-35 md:dark:opacity-80" />
+        </Suspense>
       </div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 md:grid-cols-[1.25fr_1fr]">

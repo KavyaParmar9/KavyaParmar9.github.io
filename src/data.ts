@@ -62,7 +62,7 @@ export const projects: Project[] = [
     ],
     metric: '24 load-test runs',
     github: 'https://github.com/KavyaParmar9/IT457_Project_AWS_Migration',
-    cover: { from: '#1b3c72', to: '#84a5de', icon: 'cloud' },
+    cover: { from: '#2e0b15', to: '#a83e58', icon: 'cloud' },
   },
   {
     title: 'VOYAGR',
@@ -75,7 +75,7 @@ export const projects: Project[] = [
       'Implemented authentication and request validation for reliable, consistent interactions.',
     ],
     github: 'https://github.com/KavyaParmar9/VOYAGR',
-    cover: { from: '#0f766e', to: '#67e8f9', icon: 'map' },
+    cover: { from: '#06281f', to: '#3f8f6f', icon: 'map' },
   },
   {
     title: 'Portfolio Optimisation & Risk Analysis',
@@ -118,7 +118,7 @@ export const projects: Project[] = [
       'Analysed localisation accuracy and drift using sensor data, trajectory visualisation and ORB feature tracking.',
     ],
     github: 'https://github.com/KavyaParmar9/DR-SLAM-APP/tree/FinalApp',
-    cover: { from: '#312e81', to: '#a5b4fc', icon: 'nav' },
+    cover: { from: '#151518', to: '#bb8c3e', icon: 'nav' },
   },
 ]
 
@@ -171,10 +171,10 @@ export const skills: { group: string; items: string[] }[] = [
 ]
 
 export const codingProfiles = [
-  { site: 'LeetCode', stat: '1534', note: 'LeetCode · max contest rating', url: profile.links.leetcode, color: '#1f4a8e' },
-  { site: 'CodeChef', stat: '1491', note: 'CodeChef · 2★', url: profile.links.codechef, color: '#10b981' },
-  { site: 'Codeforces', stat: '1218', note: 'Codeforces · max rating', url: profile.links.codeforces, color: '#d97706' },
-  { site: 'Problems', stat: '450+', note: 'Problems solved', url: profile.links.leetcode, color: '#7c3aed' },
+  { site: 'LeetCode', stat: '1534', note: 'LeetCode · max contest rating', url: profile.links.leetcode, color: 'var(--brand-600)' },
+  { site: 'CodeChef', stat: '1491', note: 'CodeChef · 2★', url: profile.links.codechef, color: '#bb8c3e' },
+  { site: 'Codeforces', stat: '1218', note: 'Codeforces · max rating', url: profile.links.codeforces, color: '#3f8f6f' },
+  { site: 'Problems', stat: '450+', note: 'Problems solved', url: profile.links.leetcode, color: 'var(--ink-500)' },
 ]
 
 export const leadership = [

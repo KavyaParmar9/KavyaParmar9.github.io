@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import { about, codingProfiles, education, experience, leadership, profile, skills } from '../data'
 import { GitHub, LinkedIn, Mail } from './icons'
 import Tilt from './Tilt'
-import { Reveal, Section, Tag } from './ui'
+import { Reveal, Section } from './ui'
 
 export function About() {
   return (
@@ -78,20 +79,56 @@ export function Experience() {
   )
 }
 
+/** Front: category. Back: its tools. Flips on hover (mouse) or tap/Enter (touch, keyboard). Both faces share one grid cell so the card is as tall as its longer side. */
+function FlipCard({ index, group, items }: { index: number; group: string; items: string[] }) {
+  const [flipped, setFlipped] = useState(false)
+  const face = 'col-start-1 row-start-1 rounded-2xl border p-6 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]'
+  return (
+    <button
+      type="button"
+      onClick={() => setFlipped((f) => !f)}
+      aria-pressed={flipped}
+      aria-label={`${group}: ${items.join(', ')}`}
+      className="group/flip block h-full w-full text-left [perspective:1200px] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-brand-500"
+    >
+      <span
+        className={`grid h-full min-h-44 transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] [transform-style:preserve-3d] motion-reduce:transition-none ${
+          flipped ? '[transform:rotateY(180deg)]' : 'pointer-fine:group-hover/flip:[transform:rotateY(180deg)]'
+        }`}
+      >
+        <span className={`${face} flex flex-col justify-between border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900`}>
+          <span className="font-display text-sm font-semibold text-brand-700 dark:text-brand-300">{String(index + 1).padStart(2, '0')}</span>
+          <span>
+            <span className="block font-display text-2xl font-bold text-slate-900 dark:text-white">{group}</span>
+            <span className="mt-1.5 block text-sm text-slate-500 dark:text-slate-400">{items.length} tools ↻</span>
+          </span>
+        </span>
+        <span className={`${face} flex flex-wrap content-start gap-2 border-brand-800 bg-brand-700 [transform:rotateY(180deg)] dark:border-brand-700/60 dark:bg-slate-900`}>
+          <span className="mb-1 w-full font-display text-lg font-bold text-white dark:text-brand-300">{group}</span>
+          {items.map((it) => (
+            <span key={it} className="rounded-md bg-white/12 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/20 dark:bg-brand-900/50 dark:text-brand-100 dark:ring-brand-800">
+              {it}
+            </span>
+          ))}
+        </span>
+      </span>
+    </button>
+  )
+}
+
 export function Skills() {
   return (
     <Section id="skills" eyebrow="My toolkit" title="Skills" className="bg-slate-50 dark:bg-slate-900/40">
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal>
+        <p className="-mt-4 mb-8 text-slate-600 dark:text-slate-400">
+          <span className="hidden sm:inline">Hover</span>
+          <span className="sm:hidden">Tap</span> a card to flip it and see the tools.
+        </p>
+      </Reveal>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((s, i) => (
-          <Reveal key={s.group} delay={(i % 3) * 0.06}>
-            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="mb-4 font-display text-lg font-bold text-slate-900 dark:text-white">{s.group}</h3>
-              <div className="flex flex-wrap gap-2">
-                {s.items.map((it) => (
-                  <Tag key={it}>{it}</Tag>
-                ))}
-              </div>
-            </div>
+          <Reveal key={s.group} delay={(i % 3) * 0.06} className="h-full">
+            <FlipCard index={i} group={s.group} items={s.items} />
           </Reveal>
         ))}
       </div>
@@ -142,7 +179,7 @@ export function Contact() {
     <section id="contact" className="py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="rounded-3xl bg-brand-700 p-8 text-white shadow-xl shadow-brand-900/20 sm:p-16 dark:bg-brand-800">
+          <div className="rounded-3xl bg-brand-700 p-8 text-white shadow-xl shadow-brand-900/20 sm:p-16 dark:bg-slate-900 dark:ring-1 dark:ring-brand-700/60">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-100">Get in touch</p>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">Have an opportunity in mind?</h2>
             <div className="mt-6 h-1 w-14 rounded-full bg-brand-300" />
@@ -151,7 +188,7 @@ export function Contact() {
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-brand-700 transition hover:-translate-y-0.5 hover:bg-brand-50"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-brand-700 transition hover:-translate-y-0.5 hover:bg-brand-50 dark:bg-brand-400 dark:text-slate-950 dark:hover:bg-brand-300"
             >
               Say hello <Mail className="h-4 w-4" />
             </a>
